@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abalone Age Predictor</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef4f2;
+            color: #263b38;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #176b5b;
+        }
+
+        .description {
+            text-align: center;
+            color: #667873;
+            margin-bottom: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd9d5;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .model {
+            margin-top: 22px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            background: #176b5b;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #105447;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #e5f4ed;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .error {
+            margin-top: 20px;
+            color: #b42318;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Abalone Age Predictor</h1>
+
+    <p class="description">
+        Estimate Abalone age using Machine Learning algorithms.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-grid">
+            {% for field in form %}
+                {% if field.name != "model_choice" %}
+                    <div>
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {{ field.errors }}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <div class="model">
+            {{ form.model_choice.label_tag }}
+            {{ form.model_choice }}
+        </div>
+
+        <button type="submit">Predict Age</button>
+    </form>
+
+    {% if result %}
+        <div class="result">
+            <h2>Prediction Result</h2>
+            <p>Predicted Rings: {{ result.rings }}</p>
+            <h2>Estimated Age: {{ result.age }} Years</h2>
+        </div>
+    {% endif %}
+
+    {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
